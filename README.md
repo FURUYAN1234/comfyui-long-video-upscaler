@@ -1,8 +1,8 @@
 # ComfyUI Long Video AnimeSharp Upscaler / ComfyUI 長尺動画AnimeSharpアップスケーラー
 
-[![Download Long Video AnimeSharp Upscaler ComfyUI workflow ZIP / 動画拡大のZIPをダウンロード](docs/assets/long-video-upscaler-download-banner.png)](https://github.com/FURUYAN1234/comfyui-long-video-upscaler/releases/download/v1.0.2/comfyui-long-video-upscaler-v1.0.2.zip)
+[![Download Long Video AnimeSharp Upscaler ComfyUI workflow ZIP / 動画拡大のZIPをダウンロード](docs/assets/long-video-upscaler-download-banner.png)](https://github.com/FURUYAN1234/comfyui-long-video-upscaler/archive/refs/heads/main.zip)
 
-**Workflow package / ワークフロー配布ZIP:** Download and extract this package, then follow the installation instructions and model requirements in this README. / この配布ZIPをダウンロードして展開し、このREADMEの導入手順と必要なモデル・環境を確認してください。
+**Workflow package / ワークフロー配布ZIP:** Extract `comfyui-long-video-upscaler-main.zip` and open `comfyui-long-video-upscaler-main/`, then follow the installation instructions and model requirements in this README. / `comfyui-long-video-upscaler-main.zip` を展開して `comfyui-long-video-upscaler-main/` を開き、このREADMEの導入手順と必要なモデル・環境を確認してください。
 
 
 **Source code is public and software use is free. Personal, business, internal and commissioned use, and free integration/provision require no application, prior contact or permission from FURU. Third-party and API terms remain separate. / ソースコード公開・利用無料。個人利用、業務、社内利用、受託制作、無料の組み込み・無料提供には、申請・事前連絡・FURUの許可は不要です。第三者とAPIの条件は別です。**
@@ -43,7 +43,7 @@ Node ③ on the right is LongVideoUpscaleSafe: it upscales frames, preserves aud
 
 [Read the release article on note / noteの公開記事を読む](https://note.com/happy_duck780/n/n0f190160e307)
 
-Current release: **v1.0.2** (layout 20260913221201) / 現行配布：**v1.0.2**（レイアウト 20260913221201） — [GitHub Releases](https://github.com/FURUYAN1234/comfyui-long-video-upscaler/releases/tag/v1.0.2)
+Current release: **v1.0.2** (layout 20260913221201) / 現行配布：**v1.0.2**（レイアウト 20260913221201） — [Release notes / 更新履歴](https://github.com/FURUYAN1234/comfyui-long-video-upscaler/releases/tag/v1.0.2)
 
 A low-memory ComfyUI workflow and dedicated custom node for upscaling completed videos one frame at a time while keeping the original audio. It is suitable for finished MiniMax H3 videos and other standard video files.
 / 完成済み動画を1フレームずつ低メモリで高解像度化し、元の音声を維持するComfyUIワークフローと専用カスタムノードです。MiniMax H3の完成動画を含む一般的な動画ファイルへ使用できます。
@@ -71,6 +71,8 @@ A conventional video-upscale graph may expand the entire video into one image ba
 - **VRAM fallback:** if full-frame inference runs out of VRAM, tiled inference retries with progressively smaller tiles. / **VRAM不足時の分割処理：** 全画面推論でVRAM不足になった場合はタイルを段階的に縮小して再試行します。
 - **Safe output handling:** rejects paths outside `ComfyUI/output`, reserves a unique job-only partial file, and publishes without overwriting existing files or the input. Only that job's temporary files are removed on failure. / **安全な出力処理：** `ComfyUI/output` 外へのパスを拒否し、ジョブ専用の固有一時ファイルを排他的に確保します。既存ファイルや入力を上書きせず、失敗時はそのジョブの一時ファイルだけを削除します。
 - **Local processing:** no cloud API, API key, or telemetry is used by this node. / **ローカル処理：** このノードはクラウドAPI、APIキー、テレメトリーを使用しません。
+
+Place the extracted `comfyui-long-video-upscaler-main/` folder at `ComfyUI/custom_nodes/comfyui-long-video-upscaler/`; `__init__.py` should be directly inside that folder. / 展開した `comfyui-long-video-upscaler-main/` を `ComfyUI/custom_nodes/comfyui-long-video-upscaler/` として配置します。このフォルダーの直下に `__init__.py` が入ります。
 
 ## Included files / 収録内容
 
